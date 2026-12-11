@@ -1,0 +1,7 @@
+/* Hoja principal: importa las categorias de estilos en su orden original para conservar la cascada. */
+@import url("base.css");
+@import url("componentes.css");
+@import url("modales.css");
+@import url("animaciones.css");
+@import url("responsive.css");
+@import url("mejoras.css");

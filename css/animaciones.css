@@ -1,0 +1,96 @@
+/* Animaciones, transiciones de estado y estilos de accesibilidad. */
+
+/* ------------------------------------------------------------
+   13. ANIMACIONES Y ACCESIBILIDAD
+   ------------------------------------------------------------ */
+@keyframes hero-entrada {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes aparecer-modal {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes abrir-contenido-modal {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* Enlace para saltar directamente al contenido con el teclado. */
+.salto-contenido {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  z-index: 1001;
+  padding: 10px 14px;
+  color: white;
+  background: var(--azul);
+  border-radius: 6px;
+  transform: translateY(-150%);
+  transition: transform 0.2s ease;
+}
+
+.salto-contenido:focus {
+  transform: translateY(0);
+}
+
+.modal-fondo:not([hidden]) {
+  animation: aparecer-modal 0.22s ease-out both;
+}
+
+.modal-fondo:not([hidden]) .modal-contenido {
+  animation: abrir-contenido-modal 0.28s ease-out both;
+}
+
+.modal-fondo.cerrando {
+  opacity: 0;
+  transition: opacity 0.18s ease;
+}
+
+.modal-fondo.cerrando .modal-contenido {
+  opacity: 0;
+  transform: scale(0.97);
+  transition: opacity 0.18s ease, transform 0.18s ease;
+}
+
+/* El foco visual aparece solo al navegar con teclado, no al hacer clic. */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid var(--azul);
+  outline-offset: 2px;
+}
+
+/* Mantiene el ancla del catálogo de equipos debajo del encabezado fijo. */
+#equipos-servicio-alquiler {
+  scroll-margin-top: 100px;
+}
+
+/* El atributo hidden siempre oculta el elemento. */
+[hidden] {
+  display: none !important;
+}
+

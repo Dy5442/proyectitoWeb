@@ -1,0 +1,337 @@
+/* Ajustes de distribucion y elementos para pantallas pequenas. */
+
+/* ------------------------------------------------------------
+   14. DISEÑO RESPONSIVE
+   ------------------------------------------------------------ */
+@media (max-width: 1100px) {
+  .proceso-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+/* Tabletas y pantallas medianas. */
+@media (max-width: 900px) {
+  .grid4,
+  .sectores-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .proceso-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .cta-banda {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+/* Menú móvil y ajustes de navegación. */
+@media (max-width: 800px) {
+  .barra {
+    position: relative;
+    flex-wrap: wrap;
+    padding-bottom: 12px;
+  }
+
+  .menu-toggle {
+    display: block;
+    margin-left: auto;
+  }
+
+  nav#menu-principal {
+    display: block;
+    position: absolute;
+    top: 100%;
+    left: 15px;
+    right: 15px;
+    width: auto;
+    margin: 0;
+    padding: 0;
+    opacity: 0;
+    visibility: hidden;
+    transform: scale(0.7);
+    transform-origin: top right;
+    pointer-events: none;
+    transition: opacity 0.3s ease, transform 0.3s ease-out, visibility 0.3s ease;
+  }
+
+  nav#menu-principal.abierto {
+    display: block;
+    opacity: 1;
+    visibility: visible;
+    transform: scale(1);
+    pointer-events: auto;
+    transition: opacity 0.3s ease, transform 0.3s ease;
+  }
+
+  nav .nav-links {
+    width: 100%;
+    flex-direction: column;
+    align-items: stretch;
+    padding: 8px;
+    background: white;
+    border-radius: 0 0 10px 10px;
+    box-shadow: var(--sombra);
+  }
+
+  nav .nav-links a {
+    display: block;
+    width: 100%;
+    margin: 0;
+    color: var(--azul);
+    text-align: left;
+  }
+
+  nav#menu-principal .nav-links a:hover,
+  nav#menu-principal .nav-links a.activo {
+    background: #eaf0f5;
+    color: var(--azul);
+  }
+
+  .grid2 {
+    grid-template-columns: 1fr;
+  }
+
+  .estadisticas {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .hero h1 {
+    font-size: 36px;
+  }
+
+  h1.subtitulo {
+    font-size: 30px;
+  }
+}
+
+/* Celulares. */
+@media (max-width: 600px) {
+  body {
+    font-size: 16px;
+  }
+
+  .barra {
+    padding: 10px 15px;
+  }
+
+  .marca .icono {
+    height: 52px;
+  }
+
+  main {
+    padding: 0 15px;
+  }
+
+  .pagina-servicios {
+    padding: 0 15px;
+  }
+
+  .pagina-servicios .filtros-servicios {
+    grid-template-columns: minmax(0, 380px);
+  }
+
+  section {
+    padding: 20px;
+  }
+
+  .hero {
+    padding: 50px 16px;
+  }
+
+  .hero h1 {
+    font-size: 32px;
+  }
+
+  h1.subtitulo {
+    font-size: 28px;
+  }
+
+  h2.subtitulo {
+    font-size: 24px;
+  }
+
+  .hero-acciones {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .hero-acciones .btn {
+    width: 100%;
+    max-width: 280px;
+  }
+
+  .grid4,
+  .sectores-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .proceso-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .estadisticas {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+  }
+
+  .dato-estadistica:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+    width: calc(50% - 8px);
+    justify-self: center;
+  }
+
+  .dato-estadistica strong {
+    font-size: 32px;
+  }
+
+  .cta-acciones {
+    width: 100%;
+    flex-direction: column;
+  }
+
+  .cta-acciones .btn {
+    width: 100%;
+  }
+
+  .empresacliente {
+    height: 120px;
+  }
+
+  .clientes-carrusel--animado .clientes-pista {
+    animation-duration: 21s;
+  }
+
+  .footer-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .informacion p {
+    text-align: center;
+  }
+
+  .informacion {
+    padding: 32px 20px;
+  }
+
+  .pagina-servicios .panel-catalogo {
+    padding: 14px;
+  }
+
+  .pagina-servicios .catalogo-servicios,
+  .pagina-servicios .catalogo-equipos {
+    grid-template-rows: 430px;
+    grid-auto-columns: 280px;
+    gap: 10px;
+  }
+
+  .catalogo-con-controles,
+  .estado-catalogo-carrusel {
+    grid-template-columns: 36px minmax(0, 1fr) 36px;
+    gap: 8px;
+  }
+
+  .boton-scroll-servicios {
+    width: 36px;
+    height: 36px;
+  }
+
+  .pagina-servicios .imagen-tarjeta-servicio {
+    height: 150px;
+  }
+
+  .acciones-formulario {
+    grid-template-columns: 1fr;
+  }
+
+  .fila-campos-contacto {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .mapa-ubicacion iframe {
+    height: 300px;
+  }
+
+  .modal-contenido {
+    padding: 24px 20px;
+  }
+
+  .panel-solicitud-lateral {
+    width: 100%;
+    padding: 24px 20px;
+  }
+
+  .modal-detalle-contenido {
+    max-height: calc(100vh - 24px);
+    padding: 0;
+    border-radius: 14px;
+  }
+
+  .modal-detalle-contenido .imagen-detalle-servicio {
+    height: 260px;
+    max-height: 45vh;
+  }
+
+  .modal-detalle-contenido .contenido-modal-detalle {
+    padding: 20px;
+  }
+
+  .modal-detalle-contenido .contenido-modal-detalle h2 {
+    font-size: 24px;
+  }
+
+  .modal-contenido h2 {
+    font-size: 24px;
+  }
+
+  .contacto-flotante {
+    right: 12px;
+    bottom: 12px;
+    width: 56px;
+    height: 56px;
+    padding: 0;
+  }
+
+  .solicitud-flotante {
+    right: 12px;
+    bottom: 80px;
+    width: 56px;
+    height: 56px;
+  }
+}
+
+/* Celulares muy estrechos. */
+@media (max-width: 420px) {
+  .estadisticas {
+    grid-template-columns: 1fr;
+  }
+
+  .dato-estadistica:last-child:nth-child(odd) {
+    grid-column: auto;
+    width: auto;
+    justify-self: stretch;
+  }
+
+  .pagina-servicios .catalogo-servicios,
+  .pagina-servicios .catalogo-equipos {
+    grid-auto-columns: 250px;
+  }
+
+  .catalogo-con-controles,
+  .estado-catalogo-carrusel {
+    grid-template-columns: 32px minmax(0, 1fr) 32px;
+    gap: 6px;
+  }
+
+  .boton-scroll-servicios {
+    width: 32px;
+    height: 32px;
+  }
+
+  .acciones-tarjeta-servicio .btn {
+    flex: 1 1 100%;
+  }
+}
+

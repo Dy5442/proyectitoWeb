@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Servicios electromecánicos | GURESA SAC</title>
+  <meta name="description" content="Conoce los servicios de ingeniería eléctrica, bombeo, mediciones y obras civiles de GURESA SAC en Trujillo.">
+  <meta name="author" content="GURESA SAC">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#031221">
+  <link rel="icon" type="image/png" href="media/logo_guresa-nobg.png">
+
+  <!-- Estilos y comportamiento del sitio -->
+  <link rel="stylesheet" href="css/style.css?v=20261203-36">
+
+</head>
+
+<body>
+  <a class="salto-contenido" href="#contenido-principal">Saltar al contenido principal</a>
+
+  <!-- Encabezado y navegación principal compartidos -->
+  <header>
+    <div class="barra">
+      <a class="marca" href="index.html" aria-label="GURESA SAC, ir al inicio">
+        <img class="icono" src="media/cropped-logo-guresa-nobg-white.png" alt="Logotipo de GURESA SAC">
+      </a>
+      <button class="menu-toggle" type="button" aria-controls="menu-principal" aria-expanded="false" aria-label="Abrir menú">
+        <span aria-hidden="true">&#9776;</span>
+      </button>
+      <nav id="menu-principal" aria-label="Navegación principal">
+        <div class="nav-links">
+          <a href="index.html">Inicio</a>
+          <a href="nosotros.html">Sobre nosotros</a>
+          <a href="servicios.html" class="activo" aria-current="page">Servicios</a>
+          <a href="clientes.html">Clientes</a>
+          <a href="contacto.html">Contáctanos</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenido-principal" class="pagina-servicios">
+    <!-- Búsqueda, filtro y tarjetas de servicios -->
+    <section class="panel-catalogo" aria-label="Catálogo de servicios">
+      <section class="centro">
+        <span class="etiqueta">CATÁLOGO DE SERVICIOS</span>
+        <h1 class="subtitulo">Encuentra el servicio que necesitas</h1>
+      </section>
+
+      <!-- Buscador y filtros del catálogo -->
+      <section class="filtros-servicios" aria-label="Buscar y filtrar servicios">
+        <div class="busqueda-catalogo filtro-categoria">
+          <label for="filtro-categoria-servicios">Filtrar por categoría</label>
+          <select id="filtro-categoria-servicios" aria-label="Filtrar servicios por categoría"></select>
+        </div>
+        <div class="busqueda-catalogo">
+          <label for="busqueda-servicio">Buscar servicio</label>
+          <input id="busqueda-servicio" type="search" placeholder="Ej. tablero, pozo, medición, pintura">
+        </div>
+      </section>
+
+      <p id="sin-resultados-servicios" class="sin-resultados" role="status" hidden>No encontramos servicios con esos criterios. Prueba otra búsqueda.</p>
+      <div class="estado-catalogo-carrusel">
+        <p id="estado-filtro-servicios" class="estado-filtro" role="status" aria-live="polite"></p>
+      </div>
+
+      <div class="catalogo-con-controles" role="group" aria-label="Desplazarse por la lista de servicios">
+        <button id="desplazar-servicios-izquierda" class="boton-scroll-servicios boton-scroll-izquierda" type="button" aria-label="Mostrar servicios anteriores" aria-controls="catalogo-servicios"></button>
+        <!-- JavaScript crea aquí las tarjetas de servicio -->
+        <div id="catalogo-servicios" class="catalogo-servicios" role="region" aria-label="Servicios disponibles; desplázate horizontalmente para ver más" tabindex="0"></div>
+        <button id="desplazar-servicios-derecha" class="boton-scroll-servicios boton-scroll-derecha" type="button" aria-label="Mostrar más servicios" aria-controls="catalogo-servicios"></button>
+      </div>
+      <button id="ver-catalogo-servicios" class="btn btn-secundario boton-catalogo-completo" type="button" aria-expanded="false" aria-controls="grid-catalogo-completo">Ver catálogo completo</button>
+    </section>
+
+    <noscript>
+      <p class="sin-resultados">Activa JavaScript para buscar servicios o equipos y preparar una solicitud. También puedes <a href="contacto.html">escribirnos desde la página de contacto</a>.</p>
+    </noscript>
+
+    <!-- Búsqueda y catálogo de equipos para servicio y alquiler -->
+    <section id="equipos-servicio-alquiler" class="centro" aria-labelledby="titulo-equipos-alquiler">
+      <span class="etiqueta">EQUIPOS DE MEDICIÓN</span>
+      <h2 id="titulo-equipos-alquiler" class="subtitulo">Alquiler de equipo certificado</h2>
+      <p>Instrumentos calibrados para evaluar instalaciones eléctricas y equipos de bombeo. Todos cuentan con certificado vigente y están disponibles para servicio o alquiler.</p>
+      <div class="busqueda-catalogo busqueda-equipos">
+        <label for="busqueda-equipo">Buscar equipo</label>
+        <input id="busqueda-equipo" type="search" placeholder="Ej. tacómetro, velocidad de giro">
+      </div>
+      <div class="estado-catalogo-carrusel">
+        <p id="estado-catalogo-equipos" class="estado-filtro" role="status" aria-live="polite"></p>
+      </div>
+      <p id="sin-resultados-equipos" class="sin-resultados" role="status" hidden>No encontramos equipos con esa búsqueda. Prueba otra palabra.</p>
+      <div class="catalogo-con-controles" role="group" aria-label="Desplazarse por la lista de equipos">
+        <button id="desplazar-equipos-izquierda" class="boton-scroll-servicios boton-scroll-izquierda" type="button" aria-label="Mostrar equipos anteriores" aria-controls="catalogo-equipos"></button>
+        <div id="catalogo-equipos" class="catalogo-equipos" role="region" aria-label="Equipos disponibles; desplázate horizontalmente para ver más" tabindex="0"></div>
+        <button id="desplazar-equipos-derecha" class="boton-scroll-servicios boton-scroll-derecha" type="button" aria-label="Mostrar más equipos" aria-controls="catalogo-equipos"></button>
+      </div>
+      <button id="ver-catalogo-equipos" class="btn btn-secundario boton-catalogo-completo" type="button" aria-expanded="false" aria-controls="grid-catalogo-completo">Ver catálogo completo</button>
+    </section>
+
+    <!-- Ventanas de detalle y catálogo completo -->
+    <div id="modal-detalle-servicio" class="modal-fondo" hidden>
+      <div class="modal-contenido modal-detalle-contenido" role="dialog" aria-modal="true" aria-labelledby="titulo-detalle-servicio">
+        <button class="modal-cerrar" type="button" aria-label="Cerrar detalles">×</button>
+        <img id="imagen-detalle-servicio" class="imagen-detalle-servicio" src="media/trabajo_mediatension.jpg" alt="">
+        <div class="contenido-modal-detalle">
+          <p id="categoria-detalle-servicio" class="etiqueta"></p>
+          <h2 id="titulo-detalle-servicio"></h2>
+          <p id="descripcion-detalle-servicio"></p>
+          <div id="contenido-detalle-servicio"></div>
+        </div>
+      </div>
+    </div>
+
+    <div id="modal-catalogo-completo" class="modal-fondo" hidden>
+      <div class="modal-contenido modal-catalogo-contenido" role="dialog" aria-modal="true" aria-labelledby="titulo-catalogo-completo">
+        <button class="modal-cerrar" type="button" aria-label="Cerrar catálogo completo">×</button>
+        <h2 id="titulo-catalogo-completo"></h2>
+        <div id="grid-catalogo-completo" class="grid-catalogo-completo" role="region" aria-labelledby="titulo-catalogo-completo"></div>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- Información de contacto compartida -->
+  <footer>
+    <section class="informacion">
+      <div class="footer-grid">
+        <div class="info-enum">
+          <h3>RUC
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect width="20" height="14" x="2" y="5" rx="2"></rect>
+              <path d="M16 10h2"></path>
+              <path d="M16 14h2"></path>
+              <path d="M6 10h4"></path>
+              <path d="M6 14h2"></path>
+            </svg>
+          </h3>
+          <span>20539790847</span>
+        </div>
+
+        <div class="info-enum">
+          <h3>Correo
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect width="20" height="16" x="2" y="4" rx="2"></rect>
+              <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+            </svg>
+          </h3>
+          <a href="mailto:guresa.sac@gmail.com">guresa.sac@gmail.com</a>
+        </div>
+
+        <div class="info-enum">
+          <h3>Teléfonos
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+            </svg>
+          </h3>
+          <span>977 199 668 / 951 770 756</span>
+        </div>
+
+        <div class="info-enum">
+          <h3>Ubicación
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"></path>
+              <circle cx="12" cy="10" r="3"></circle>
+            </svg>
+          </h3>
+          <a href="contacto.html#mapa-ubicacion">Campiña de Moche, Sector El Rosario 3521, detrás de Isuzu Motors</a>
+        </div>
+
+        <div class="info-enum">
+          <h3>Código postal
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12.586 2.586A2 2 0 0 0 11.172 2H4a2 2 0 0 0-2 2v7.172a2 2 0 0 0 .586 1.414l8.704 8.704a2.426 2.426 0 0 0 3.42 0l4.658-4.658a2.426 2.426 0 0 0 0-3.42z"></path>
+              <circle cx="7.5" cy="7.5" r=".5" fill="currentColor"></circle>
+            </svg>
+          </h3>
+          <span>Moche 13007</span>
+        </div>
+      </div>
+      <p>© 2026 GURESA SAC. Todos los derechos reservados.</p>
+    </section>
+  </footer>
+    <script src="js/configuracion.js?v=20261203-36"></script>
+    <script src="js/carrusel-clientes.js?v=20261203-36"></script>
+    <script src="js/datos-servicios.js?v=20261203-36"></script>
+    <script src="js/menu.js?v=20261203-36"></script>
+    <script src="js/modales.js?v=20261203-36"></script>
+    <script src="js/solicitud.js?v=20261203-36"></script>
+    <script src="js/catalogo.js?v=20261203-36"></script>
+    <script src="js/contacto.js?v=20261203-36"></script>
+    <script src="js/experiencia.js?v=20261203-36"></script>
+</body>
+
+</html>

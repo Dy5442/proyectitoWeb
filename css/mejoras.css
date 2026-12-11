@@ -1,0 +1,287 @@
+/* Estilos de interacciones nuevas: galeria, cabecera, avisos y boton para subir. */
+
+/* ============================================================
+   15. MEJORAS NUEVAS
+   ------------------------------------------------------------
+   Todo lo de esta sección es nuevo y usa solo la paleta que ya
+   existía (--azul, --azul-oscuro, --dorado, --terracota).
+   Va al final del archivo para poder reforzar estilos anteriores
+   sin tocarlos.
+   ============================================================ */
+
+/* 15.1 Encabezado compacto al hacer scroll.
+   experiencia.js (9.1) agrega la clase "compacto" al <header>. */
+header .barra,
+.marca .icono {
+  transition: padding 0.25s ease, height 0.25s ease;
+}
+
+header.compacto {
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+}
+
+header.compacto .barra {
+  padding-top: 6px;
+  padding-bottom: 6px;
+}
+
+header.compacto .marca .icono {
+  height: 46px;
+}
+
+/* 15.2 Cifras con ancho estable mientras el contador sube.
+   tabular-nums hace que todos los dígitos midan lo mismo y el
+   número no "baile" durante la animación. */
+.dato-estadistica strong {
+  font-variant-numeric: tabular-nums;
+}
+
+/* 15.3 Galería de trabajos (index.html). */
+.galeria-trabajos {
+  max-width: 1100px;
+  margin: 0 auto 30px;
+  padding: 50px 20px;
+}
+
+.galeria-carrusel {
+  margin-top: 28px;
+}
+
+.galeria-ventana {
+  overflow: hidden;
+  padding: 4px 4px 16px;
+  cursor: grab;
+  touch-action: pan-y;
+  user-select: none;
+}
+
+.galeria-ventana:focus-visible {
+  outline: 3px solid var(--dorado);
+  outline-offset: -3px;
+}
+
+.galeria-pista {
+  display: flex;
+  width: max-content;
+}
+
+.galeria-grupo {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: stretch;
+  gap: 16px;
+  padding-right: 16px;
+}
+
+.galeria-carrusel--animado .galeria-pista {
+  animation: galeria-circular 36s linear infinite;
+}
+
+.galeria-carrusel:hover:not(.galeria-carrusel--arrastre-reanudado) .galeria-pista,
+.galeria-carrusel:not(.galeria-carrusel--arrastre-reanudado) .galeria-ventana:focus-within .galeria-pista {
+  animation-play-state: paused;
+}
+
+.galeria-carrusel--arrastrando .galeria-pista {
+  animation: none;
+}
+
+.galeria-carrusel--arrastrando .galeria-ventana,
+.galeria-carrusel--arrastrando .galeria-boton {
+  cursor: grabbing;
+}
+
+.galeria-carrusel--arrastrando .galeria-boton img {
+  transform: none;
+  transition: none;
+}
+
+@keyframes galeria-circular {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.galeria-item {
+  flex: 0 0 clamp(190px, 22vw, 260px);
+  margin: 0;
+}
+
+/* El botón envuelve la foto para que sea accesible con teclado. */
+.galeria-boton {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: none;
+  border-radius: var(--radio);
+  overflow: hidden;
+  background: var(--azul-oscuro);
+  cursor: grab;
+  box-shadow: var(--sombra);
+}
+
+.galeria-boton img {
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  transition: transform 0.35s ease, opacity 0.35s ease;
+}
+
+/* Al pasar el mouse o enfocar con teclado, la foto se acerca un poco. */
+.galeria-boton:hover img,
+.galeria-boton:focus-visible img {
+  transform: scale(1.05);
+  opacity: 0.92;
+}
+
+.galeria-boton:focus-visible {
+  outline: 3px solid var(--dorado);
+  outline-offset: 3px;
+}
+
+.galeria-item figcaption {
+  margin-top: 8px;
+  font-size: 15px;
+  font-weight: 500;
+  text-align: center;
+  color: var(--azul);
+}
+
+/* 15.4 Ventana ampliada de la galería (usa .modal-fondo de la sección 11). */
+.lightbox-contenido {
+  max-width: 560px;
+  padding: 16px 16px 20px;
+  text-align: center;
+  background: var(--azul-oscuro);
+  overflow: hidden;
+}
+
+.lightbox-contenido .modal-cerrar {
+  z-index: 2;
+  background: rgba(255, 255, 255, 0.92);
+}
+
+.lightbox-imagen {
+  width: 100%;
+  max-height: 72vh;
+  object-fit: contain;
+  border-radius: 10px;
+}
+
+.lightbox-texto {
+  margin-top: 12px;
+  font-size: 15px;
+  color: #e8edf5;
+}
+
+/* Flechas laterales para pasar de foto. */
+.lightbox-flecha {
+  position: absolute;
+  top: 45%;
+  z-index: 2;
+  width: 44px;
+  height: 44px;
+  border: none;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.92);
+  color: var(--azul);
+  font-size: 30px;
+  line-height: 1;
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.lightbox-flecha:hover {
+  background: var(--dorado);
+  transform: scale(1.08);
+}
+
+.lightbox-anterior { left: 24px; }
+.lightbox-siguiente { right: 24px; }
+
+/* 15.5 Botón "Volver arriba".
+   Se ubica a la izquierda para no chocar con los botones de la
+   derecha (solicitud y WhatsApp). */
+.boton-subir {
+  position: fixed;
+  left: 20px;
+  bottom: 24px;
+  z-index: 900;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  border: 2px solid white;
+  border-radius: 999px;
+  background: var(--azul);
+  color: white;
+  cursor: pointer;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.24);
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.boton-subir svg {
+  width: 22px;
+  height: 22px;
+}
+
+.boton-subir:hover {
+  background: #3269b0;
+  transform: translateY(-2px);
+}
+
+.boton-subir:focus-visible {
+  outline: 3px solid var(--dorado);
+  outline-offset: 3px;
+}
+
+/* 15.6 Avisos en vivo bajo los campos del formulario. */
+.aviso-campo {
+  display: block;
+  min-height: 20px;
+  margin-top: 4px;
+  font-size: 14px;
+}
+
+.aviso-ok {
+  color: #1d6b3a;
+}
+
+.aviso-error {
+  color: var(--terracota);
+}
+
+/* 15.7 Ajustes responsive de lo nuevo. */
+@media (max-width: 600px) {
+  .galeria-trabajos {
+    padding: 36px 20px;
+  }
+
+  .galeria-ventana {
+    margin: 0 -20px;
+    padding: 4px 20px 16px;
+  }
+
+  .galeria-grupo {
+    gap: 14px;
+    padding-right: 14px;
+  }
+
+  .galeria-item {
+    flex-basis: min(78vw, 300px);
+  }
+
+  .galeria-boton img {
+    aspect-ratio: 4 / 3;
+  }
+
+  .lightbox-anterior { left: 10px; }
+  .lightbox-siguiente { right: 10px; }
+
+  .boton-subir {
+    left: 14px;
+    bottom: 18px;
+  }
+}

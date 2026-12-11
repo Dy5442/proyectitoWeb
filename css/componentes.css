@@ -1,0 +1,1090 @@
+/* Estilos agrupados por componentes: tarjetas, clientes, formularios, pie y catalogo. */
+
+/* ------------------------------------------------------------
+   5. ESTRUCTURA GENERAL, CUADRÍCULAS Y TARJETAS
+   ------------------------------------------------------------ */
+main {
+  max-width: 1100px;
+  margin: 30px auto;
+  padding: 0 20px;
+}
+
+/* Presenta cada sección como una tarjeta blanca. */
+section {
+  background: white;
+  padding: 25px;
+  margin-bottom: 30px;
+  border: 1px solid var(--borde);
+  border-radius: 12px;
+  box-shadow: 0 10px 10px rgba(5, 25, 45, 0.06);
+}
+
+/* Distribuye contenido en dos columnas. */
+.grid2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+/* Distribuye tarjetas en cuatro columnas. */
+.grid4 {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 18px;
+}
+
+/* Mantiene el título y las líneas de servicio dentro del mismo bloque. */
+.bloque-lineas-servicio {
+  margin-bottom: 30px;
+}
+
+.bloque-lineas-servicio .centro {
+  margin-bottom: 20px;
+}
+
+/* Tarjetas de las cuatro líneas de servicio de la portada. */
+.tarjeta-servicio-home {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+  padding: 20px;
+  background: #f8fafc;
+  border: 1px solid var(--borde);
+  border-radius: var(--radio);
+}
+
+.tarjeta-servicio-home h3 {
+  font-size: 17px;
+  margin: 0;
+}
+
+.tarjeta-servicio-home p {
+  flex: 1;
+  font-size: 14.5px;
+  margin: 0;
+}
+
+.tarjeta-servicio-home a {
+  font-weight: 700;
+  text-decoration: none;
+}
+
+/* Listas con iconos SVG. */
+.lista-iconos {
+  list-style: none;
+  padding: 0;
+  margin: 10px 0;
+}
+
+.lista-iconos li {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  margin-bottom: 10px;
+}
+
+.lista-iconos svg {
+  width: 22px;
+  height: 22px;
+  color: var(--azul);
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+/* Fotografías con borde suave. */
+.foto-borde-suave {
+  border-radius: 12px;
+  border: 2px solid #ddd;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+}
+
+/* ------------------------------------------------------------
+   6. ESTADÍSTICAS, PROCESO Y SECTORES
+   ------------------------------------------------------------ */
+/* Franja oscura con cifras de la empresa. */
+.estadisticas {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+  background: var(--azul);
+  color: white;
+  text-align: center;
+  border: none;
+  box-shadow: var(--sombra);
+}
+
+.dato-estadistica strong {
+  display: block;
+  font-size: 40px;
+  line-height: 1;
+  color: var(--dorado);
+}
+
+.dato-estadistica span {
+  display: block;
+  margin-top: 6px;
+  font-size: 14px;
+  color: #e8edf5;
+}
+
+/* Pasos del proceso de trabajo. */
+.proceso-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.paso-proceso {
+  min-width: 0;
+  padding: 20px;
+  background: #f8fafc;
+  border: 1px solid var(--borde);
+  border-radius: var(--radio);
+}
+
+.encabezado-paso {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.numero-paso {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 35px;
+  height: 35px;
+  margin-bottom: 0;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: var(--azul);
+  color: var(--dorado);
+  font-size: 14px;
+  line-height: 1;
+  font-weight: 700;
+}
+
+.paso-proceso h3 {
+  min-width: 0;
+  font-size: 17px;
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.paso-proceso p {
+  margin: 0;
+  font-size: 14px;
+}
+
+/* Sectores atendidos. */
+.sectores-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 18px;
+  margin-bottom: 30px;
+}
+
+.sector {
+  padding: 20px;
+  background: #f8fafc;
+  border: 1px solid var(--borde);
+  border-radius: var(--radio);
+  text-align: left;
+}
+
+.sector h3 {
+  font-size: 17px;
+  margin: 0;
+}
+
+.sector p {
+  margin: 0;
+  font-size: 14px;
+}
+
+.encabezado-tarjeta-visual {
+  min-width: 0;
+}
+
+.tarjeta-servicio-home .encabezado-tarjeta-visual {
+  margin-bottom: 0;
+}
+
+.icono-tarjeta-visual {
+  display: inline-flex;
+  flex: 0 0 35px;
+  align-items: center;
+  justify-content: center;
+  width: 35px;
+  height: 35px;
+  border-radius: 50%;
+  background: var(--azul);
+  color: var(--dorado);
+}
+
+.icono-tarjeta-visual svg {
+  display: block;
+  width: 18px;
+  height: 18px;
+}
+
+.encabezado-tarjeta-visual h3 {
+  min-width: 0;
+  margin: 0;
+  font-size: 17px;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+
+/* Banda de llamada a la acción. */
+.cta-banda {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  background: linear-gradient(135deg, var(--azul), #123a7a);
+  color: white;
+  border: none;
+}
+
+.cta-banda h2 {
+  color: white;
+  margin-bottom: 8px;
+}
+
+.cta-banda p {
+  color: #e8edf5;
+  margin-bottom: 0;
+}
+
+.cta-acciones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+.cta-acciones .btn {
+  margin: 0;
+}
+
+/* Acordeón de preguntas frecuentes de la página Nosotros. */
+.faq-list {
+  display: grid;
+  max-width: 900px;
+  gap: 8px;
+  margin: 18px auto 0;
+  text-align: left;
+}
+
+.faq-item {
+  overflow: hidden;
+  border: 1px solid var(--borde);
+  border-radius: 8px;
+  background: white;
+  box-shadow: none;
+}
+
+.faq-item summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 10px 12px;
+  color: var(--azul);
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.4;
+  text-align: left;
+  list-style: none;
+  cursor: pointer;
+}
+
+.faq-item summary::-webkit-details-marker {
+  display: none;
+}
+
+.faq-item summary::marker {
+  content: "";
+}
+
+.faq-item summary::after {
+  flex: 0 0 auto;
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1;
+  content: "+";
+}
+
+.faq-item[open] > summary {
+  background: #eef3f8;
+}
+
+.faq-item[open] > summary::after {
+  content: "−";
+}
+
+.faq-section .faq-item p {
+  max-width: none;
+  margin: 0;
+  padding: 8px 12px 12px;
+  border-top: 1px solid #e8edf3;
+  font-size: 14px;
+}
+
+.faq-section > p a {
+  text-decoration: none;
+  line-height: 1.5;
+  text-align: left;
+}
+
+/* ------------------------------------------------------------
+   7. CLIENTES
+   ------------------------------------------------------------ */
+.clientes-carrusel {
+  margin-top: 20px;
+}
+
+.clientes-ventana {
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 10px 8px 16px;
+  scrollbar-width: none;
+  cursor: grab;
+  touch-action: pan-y;
+  user-select: none;
+}
+
+.clientes-ventana::-webkit-scrollbar {
+  display: none;
+}
+
+.clientes-carrusel--animado .clientes-ventana {
+  overflow: hidden;
+}
+
+.clientes-pista {
+  display: flex;
+  width: max-content;
+}
+
+.clientes-grupo {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: stretch;
+  gap: 16px;
+  padding-right: 16px;
+}
+
+.clientes-grupo > a {
+  display: block;
+  flex: 0 0 clamp(150px, 15vw, 194px);
+  cursor: grab;
+}
+
+.clientes-carrusel--animado .clientes-pista {
+  animation: clientes-circular 28s linear infinite;
+}
+
+.clientes-carrusel--arrastrando .clientes-pista {
+  animation: none;
+}
+
+.clientes-carrusel--arrastrando .clientes-ventana,
+.clientes-carrusel--arrastrando .clientes-grupo > a {
+  cursor: grabbing;
+}
+
+@keyframes clientes-circular {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.descripcion-equipo {
+  margin-top: 14px;
+}
+
+/* Logotipos de clientes. */
+.empresacliente {
+  display: block;
+  width: 100%;
+  height: 140px;
+  object-fit: contain;
+  background: #fff;
+  border: 2px solid var(--borde);
+  border-radius: var(--radio);
+  padding: 10px;
+  opacity: 0.92;
+  transition: opacity 0.4s ease, transform 0.4s ease, box-shadow 0.4s ease, border-color 0.4s ease;
+}
+
+.empresacliente:hover {
+  opacity: 1;
+  transform: translateY(-5px);
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.16);
+  border-color: var(--dorado);
+}
+
+/* ------------------------------------------------------------
+   8. FORMULARIOS Y PÁGINA DE CONTACTO
+   ------------------------------------------------------------ */
+form {
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+fieldset {
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  font-size: 16px;
+  padding: 20px;
+  background: #f9fbfd;
+  color: var(--azul);
+}
+
+legend {
+  padding: 0 6px;
+  font-size: 21px;
+  font-weight: 700;
+}
+
+label {
+  display: block;
+  margin-top: 14px;
+  font-size: 14px;
+  font-weight: 700;
+  color: #333;
+  text-align: left;
+}
+
+.contacto-encabezado {
+  margin-bottom: 24px;
+}
+
+.campos-contacto {
+  display: grid;
+  gap: 16px;
+  margin-top: 6px;
+}
+
+.fila-campos-contacto {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.campos-contacto .campo-contacto label {
+  margin-top: 0;
+}
+
+.campos-contacto > #resumen-servicios-solicitados,
+.campos-contacto > #contador-descripcion,
+.campos-contacto > .nota-formulario,
+.campos-contacto > .acciones-formulario {
+  grid-column: 1 / -1;
+}
+
+input,
+select,
+textarea {
+  width: 100%;
+  padding: 10px;
+  margin-top: 5px;
+  border: 1px solid #bbb;
+  border-radius: 4px;
+  font-size: 15px;
+  background: white;
+  font-family: inherit;
+  transition: border-color 0.2s ease-out, box-shadow 0.2s ease-out;
+}
+
+textarea {
+  min-height: 120px;
+  resize: vertical;
+  line-height: 1.5;
+}
+
+/* Explica el destino del formulario. */
+.nota-formulario {
+  margin: 14px 0 0;
+  color: #555;
+  font-size: 13px;
+  font-weight: 400;
+}
+
+/* Mantiene un foco visible y discreto al navegar con teclado. */
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  border-color: var(--azul);
+  box-shadow: 0 0 0 2px rgba(10, 33, 83, 0.2);
+}
+
+/* Botones del formulario: enviar y vaciar. */
+.acciones-formulario {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.acciones-formulario .btn {
+  display: block;
+  width: 100%;
+  margin: 0;
+}
+
+.contacto-formulario form {
+  max-width: none;
+}
+
+.mapa-ubicacion {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid var(--borde);
+  border-radius: 12px;
+  background: #eaf0f5;
+}
+
+#mapa-ubicacion {
+  scroll-margin-top: 100px;
+}
+
+.mapa-ubicacion iframe {
+  display: block;
+  width: 100%;
+  height: 440px;
+  border: 0;
+}
+
+.enlace-mapa {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  z-index: 1;
+  padding: 10px 14px;
+  border: 1px solid var(--borde);
+  border-radius: 6px;
+  background: white;
+  color: var(--azul);
+  font-weight: 700;
+  text-decoration: none;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.16);
+}
+
+.enlace-mapa:hover {
+  background: #f3f6f9;
+  color: var(--azul);
+}
+
+/* Resumen de servicios seleccionados en el formulario. */
+.resumen-servicios-contacto {
+  margin-top: 12px;
+  padding: 12px 14px;
+  border-left: 4px solid var(--dorado);
+  border-radius: 6px;
+  background: #fff8e6;
+  color: var(--texto);
+  font-size: 14px;
+}
+
+.resumen-servicios-contacto p {
+  margin-bottom: 6px;
+}
+
+.resumen-servicios-contacto ul {
+  padding-left: 20px;
+}
+
+.resumen-servicios-contacto li {
+  margin: 3px 0;
+}
+
+/* ------------------------------------------------------------
+   9. PIE DE PÁGINA
+   ------------------------------------------------------------ */
+footer {
+  background: var(--azul-oscuro);
+  margin-top: 30px;
+}
+
+.informacion {
+  background: linear-gradient(var(--azul-oscuro), #000217);
+  padding: 45px 20px;
+  margin: 0;
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.informacion h3 {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: #d8daff;
+  border: none;
+  text-align: left;
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.informacion p {
+  color: #b9bdd6;
+  font-size: 13px;
+  line-height: 1.8;
+  text-align: right;
+  margin: 30px auto 0;
+  max-width: 900px;
+}
+
+.footer-grid {
+  color: #f7f7f7;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  align-items: start;
+  gap: 20px 30px;
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 0 10px;
+}
+
+.info-enum {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  color: #c9cde0;
+  font-size: 15px;
+}
+
+.info-enum svg {
+  width: 18px;
+  height: 18px;
+  color: var(--dorado);
+  flex-shrink: 0;
+}
+
+.info-enum a {
+  color: #e8edf5;
+  text-decoration: none;
+}
+
+.info-enum a:hover {
+  color: var(--dorado);
+  text-decoration: underline;
+}
+
+/* ------------------------------------------------------------
+   10. CATÁLOGO DE SERVICIOS Y SOLICITUD
+   ------------------------------------------------------------ */
+/* Agrupa los controles de búsqueda y filtros. */
+.filtros-servicios {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(220px, 1fr);
+  gap: 16px 24px;
+  align-items: end;
+}
+
+.busqueda-catalogo {
+  min-width: 0;
+}
+
+.busqueda-catalogo label {
+  margin-top: 0;
+}
+
+.sin-resultados {
+  padding: 16px;
+  background: white;
+  border: 1px solid var(--borde);
+  border-radius: 8px;
+  text-align: center;
+}
+
+/* Cuadrícula del catálogo. */
+.catalogo-servicios,
+.catalogo-equipos {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 20px;
+}
+
+.catalogo-servicios {
+  margin-bottom: 30px;
+}
+
+.catalogo-equipos {
+  margin-top: 0;
+  text-align: left;
+}
+
+.tarjeta-servicio {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid var(--borde);
+  border-radius: var(--radio);
+  background: white;
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.08);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.tarjeta-servicio:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--sombra);
+}
+
+.imagen-tarjeta-servicio {
+  width: 100%;
+  height: 170px;
+  object-fit: cover;
+  border-radius: 9px;
+}
+
+.imagen-equipo-vacia {
+  background: #eaf0f5;
+}
+
+.contenido-tarjeta-catalogo {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 12px;
+  padding: 18px;
+}
+
+.cabecera-tarjeta-servicio {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.texto-categoria {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.tarjeta-servicio h3 {
+  margin: 0;
+  line-height: 1.25;
+}
+
+.tarjeta-servicio p {
+  margin: 0;
+  font-size: 15px;
+}
+
+.acciones-tarjeta-servicio {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: auto;
+  padding-top: 6px;
+}
+
+.acciones-tarjeta-servicio .btn {
+  width: auto;
+  flex: 1 1 120px;
+  margin: 0;
+  padding: 10px 12px;
+  text-align: center;
+}
+
+/* Catálogo de servicios con estructura compacta y centrada. */
+.pagina-servicios {
+  max-width: 1100px;
+  margin: 30px auto;
+  padding: 0 20px;
+}
+
+.pagina-servicios .panel-catalogo {
+  padding: 18px;
+  margin-bottom: 18px;
+  border-radius: 10px;
+  box-shadow: 0 6px 16px rgba(5, 25, 45, 0.08);
+}
+
+.pagina-servicios .panel-catalogo > .centro,
+.pagina-servicios .panel-catalogo > .filtros-servicios {
+  padding: 0;
+  margin: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+.pagina-servicios .panel-catalogo > .centro {
+  padding-bottom: 12px;
+  margin-bottom: 12px;
+  border-bottom: 1px solid var(--dorado);
+}
+
+.pagina-servicios .panel-catalogo > .centro .etiqueta {
+  margin-bottom: 6px;
+  padding: 2px 9px;
+  border: 1px solid #a99be8;
+  background: #eeeafb;
+  color: var(--azul);
+}
+
+.pagina-servicios .panel-catalogo > .centro h1 {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  line-height: 1.25;
+}
+
+.pagina-servicios .panel-catalogo > .centro p {
+  max-width: none;
+  margin: 12px 0 0;
+  line-height: 1.55;
+  text-align: left;
+}
+
+.pagina-servicios .filtros-servicios {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 380px));
+  justify-content: center;
+  align-items: end;
+  gap: 10px;
+}
+
+.pagina-servicios .busqueda-catalogo {
+  order: 1;
+  align-self: stretch;
+  width: 100%;
+  max-width: none;
+}
+
+.pagina-servicios .busqueda-catalogo label {
+  margin-bottom: 4px;
+}
+
+.pagina-servicios .busqueda-catalogo input,
+.pagina-servicios .busqueda-catalogo select {
+  width: 100%;
+  min-height: 42px;
+  padding: 8px 12px;
+  border: 1px solid #cbd5e1;
+  border-radius: 999px;
+  font-size: 15px;
+}
+
+/* Mantiene el texto del selector en la paleta del sitio. */
+.pagina-servicios .filtro-categoria select {
+  color: var(--azul);
+}
+
+.pagina-servicios .filtro-categoria {
+  order: 2;
+  align-self: stretch;
+  width: 100%;
+  max-width: none;
+}
+
+.pagina-servicios .sin-resultados {
+  margin: 12px 0 0;
+}
+
+.pagina-servicios .catalogo-servicios,
+.pagina-servicios .catalogo-equipos {
+  grid-template-columns: none;
+  grid-template-rows: 430px;
+  grid-auto-flow: column;
+  grid-auto-columns: 320px;
+  align-items: stretch;
+  gap: 12px;
+  padding: 4px 2px 16px;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scrollbar-color: #b8c5d5 #eef2f6;
+  scrollbar-width: thin;
+  cursor: grab;
+  -webkit-overflow-scrolling: touch;
+}
+
+.estado-catalogo-carrusel {
+  display: grid;
+  grid-template-columns: 42px minmax(0, 1fr) 42px;
+  gap: 12px;
+  margin-top: 8px;
+}
+
+.estado-catalogo-carrusel .estado-filtro {
+  grid-column: 2;
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  color: #64748b;
+  font-size: 14px;
+  text-align: right;
+}
+
+.pagina-servicios .busqueda-equipos {
+  width: 100%;
+  max-width: 380px;
+  margin: 16px auto 0;
+}
+
+.catalogo-con-controles {
+  display: grid;
+  grid-template-columns: 42px minmax(0, 1fr) 42px;
+  align-items: center;
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.boton-catalogo-completo {
+  display: block;
+  width: max-content;
+  max-width: 100%;
+  margin: 12px auto 0;
+  padding: 10px 18px;
+}
+
+.boton-scroll-servicios {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  padding: 0;
+  border: 0;
+  border-radius: 20%;
+  background: var(--azul);
+  color: white;
+  cursor: pointer;
+  box-shadow: 0 3px 8px rgba(5, 25, 45, 0.18);
+  transition: background-color 0.2s ease, opacity 0.2s ease;
+}
+
+.boton-scroll-servicios:hover:not(:disabled) {
+  background: #173d75;
+}
+
+.boton-scroll-servicios:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+.boton-scroll-izquierda::before,
+.boton-scroll-derecha::before {
+  width: 0;
+  height: 0;
+  content: "";
+  border-top: 8px solid transparent;
+  border-bottom: 8px solid transparent;
+}
+
+.boton-scroll-izquierda::before {
+  border-right: 10px solid white;
+}
+
+.boton-scroll-derecha::before {
+  border-left: 10px solid white;
+}
+
+.pagina-servicios .catalogo-servicios.arrastrando,
+.pagina-servicios .catalogo-servicios.arrastrando *,
+.pagina-servicios .catalogo-equipos.arrastrando,
+.pagina-servicios .catalogo-equipos.arrastrando * {
+  cursor: grabbing;
+  user-select: none;
+}
+
+.pagina-servicios .catalogo-servicios.arrastrando,
+.pagina-servicios .catalogo-equipos.arrastrando {
+  scroll-snap-type: none;
+}
+
+.pagina-servicios .catalogo-servicios.arrastrando button,
+.pagina-servicios .catalogo-equipos.arrastrando button {
+  cursor: pointer;
+}
+
+.pagina-servicios .catalogo-servicios.arrastrando button:active,
+.pagina-servicios .catalogo-equipos.arrastrando button:active {
+  cursor: grabbing;
+}
+
+.pagina-servicios .tarjeta-servicio {
+  position: relative;
+  height: 430px;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(5, 25, 45, 0.08);
+  scroll-snap-align: start;
+}
+
+.pagina-servicios .imagen-tarjeta-servicio {
+  border-radius: 7px 7px 0 0;
+}
+
+.pagina-servicios .cabecera-tarjeta-servicio {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+}
+
+.pagina-servicios .texto-categoria {
+  margin-left: auto;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: #fff3cc;
+  color: #805700;
+}
+
+.pagina-servicios .tarjeta-servicio h3 {
+  line-height: 1.2;
+}
+
+.pagina-servicios .tarjeta-servicio p {
+  color: #334155;
+  line-height: 1.45;
+  text-align: left;
+}
+
+.pagina-servicios .acciones-tarjeta-servicio {
+  gap: 5px;
+  padding: 4px 0 0;
+}
+
+.pagina-servicios .acciones-tarjeta-servicio .btn {
+  min-width: 0;
+  min-height: 34px;
+  flex: 1 1 0;
+  padding: 8px 10px;
+  border-radius: 6px;
+  line-height: 1.2;
+}
+
+.pagina-servicios .acciones-tarjeta-servicio .btn-secundario {
+  border-color: #cbd8e5;
+  background: #eef3f8;
+}
+
+.pagina-servicios .acciones-tarjeta-servicio .btn:not(.btn-secundario) {
+  background: var(--azul);
+  color: white;
+}
+
+.pagina-servicios .acciones-tarjeta-servicio .btn.agregado {
+  border-color: #244b80;
+  background: #244b80;
+  color: white;
+}
+

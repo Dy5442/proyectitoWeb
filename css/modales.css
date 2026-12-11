@@ -1,0 +1,417 @@
+/* Apariencia de ventanas modales, panel de solicitud y accesos flotantes. */
+
+/* ------------------------------------------------------------
+   11. VENTANAS FLOTANTES (MODALES)
+   ------------------------------------------------------------ */
+/* Fondo oscuro que cubre la pantalla. */
+.modal-fondo {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(3, 18, 33, 0.72);
+  overflow-y: auto;
+}
+
+/* Caja blanca central. */
+.modal-contenido {
+  position: relative;
+  width: 100%;
+  max-width: 700px;
+  max-height: 90vh;
+  overflow-y: auto;
+  padding: 30px;
+  background: white;
+  border-radius: 16px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+}
+
+.modal-catalogo-contenido {
+  width: min(1100px, 96vw);
+  max-width: 1100px;
+}
+
+.modal-catalogo-contenido h2 {
+  margin: 0 48px 20px 0;
+}
+
+.grid-catalogo-completo {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+  align-items: stretch;
+  gap: 16px;
+  padding: 4px;
+}
+
+.panel-solicitud-fondo {
+  z-index: 1100;
+  align-items: stretch;
+  justify-content: flex-end;
+  padding: 0;
+  overflow: hidden;
+}
+
+.panel-solicitud-lateral {
+  display: flex;
+  flex-direction: column;
+  width: min(460px, 50vw);
+  max-width: none;
+  height: 100vh;
+  height: 100dvh;
+  max-height: 100vh;
+  margin: 0;
+  padding: 24px;
+  overflow: hidden;
+  border-radius: 0;
+}
+
+.modal-fondo:not([hidden]) .modal-contenido.panel-solicitud-lateral {
+  animation: solicitud-panel-entrada 0.24s ease-out both;
+}
+
+.modal-fondo.panel-solicitud-fondo.cerrando .panel-solicitud-lateral {
+  transform: translateX(100%);
+  transition: transform 0.18s ease;
+}
+
+.panel-solicitud-cabecera {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 18px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--dorado);
+}
+
+.panel-solicitud-lateral .panel-solicitud-cabecera h2 {
+  margin: 0;
+  color: var(--azul);
+  font-size: 26px;
+}
+
+.panel-solicitud-cabecera .modal-cerrar {
+  position: static;
+  flex: 0 0 40px;
+}
+
+.panel-solicitud-lista {
+  display: grid;
+  flex: 1 1 auto;
+  align-content: start;
+  gap: 10px;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  overflow: auto;
+  list-style: none;
+}
+
+.panel-solicitud-vacio {
+  display: flex;
+  flex: 1 1 auto;
+  align-items: center;
+  justify-content: center;
+  min-height: 0;
+  padding: 24px;
+  color: #64748b;
+  text-align: center;
+}
+
+.panel-solicitud-vacio p {
+  margin: 0;
+  line-height: 1.5;
+}
+
+.panel-solicitud-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px;
+  border: 1px solid var(--borde);
+  border-radius: 8px;
+  background: white;
+}
+
+.panel-solicitud-lateral .panel-solicitud-item {
+  margin: 0;
+}
+
+.panel-solicitud-numero {
+  flex: 0 0 24px;
+  color: var(--dorado);
+  font-weight: 700;
+}
+
+.panel-solicitud-nombre {
+  min-width: 0;
+  flex: 1 1 auto;
+  color: var(--azul);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.panel-solicitud-quitar {
+  width: auto;
+  flex: 0 0 auto;
+  margin: 0;
+  padding: 6px 9px;
+  border: 0;
+  border-radius: 6px;
+  background: #fff0ed;
+  color: var(--terracota);
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.panel-solicitud-quitar:hover {
+  background: #fbe2dc;
+}
+
+.panel-solicitud-pie {
+  display: grid;
+  gap: 12px;
+  margin-top: auto;
+  padding-top: 14px;
+  border-top: 1px solid var(--borde);
+}
+
+.panel-solicitud-cantidad {
+  margin: 0;
+  color: #334155;
+  font-size: 14px;
+}
+
+.panel-solicitud-enviar {
+  width: 100%;
+  margin: 0;
+  text-align: center;
+}
+
+.modal-detalle-contenido {
+  max-width: 720px;
+  padding: 0;
+  overflow: hidden auto;
+  border-radius: 16px;
+}
+
+.modal-detalle-contenido .modal-cerrar {
+  z-index: 1;
+  top: 12px;
+  right: 12px;
+  border: 2px solid rgba(10, 33, 83, 0.08);
+  background: #f8fafc;
+  box-shadow: 0 2px 8px rgba(3, 18, 33, 0.2);
+}
+
+.contenido-modal-detalle {
+  padding: 24px;
+}
+
+.contenido-modal-detalle #categoria-detalle-servicio {
+  margin: 0 0 6px;
+  padding: 3px 10px;
+  border: 0;
+  background: #fff3cc;
+  color: #805700;
+}
+
+.modal-detalle-contenido .contenido-modal-detalle h2 {
+  margin: 0 40px 10px 0;
+  font-size: 28px;
+  line-height: 1.2;
+}
+
+.contenido-modal-detalle > #descripcion-detalle-servicio {
+  margin: 0 0 14px;
+  font-size: 17px;
+  line-height: 1.55;
+}
+
+.modal-contenido h2 {
+  margin: 8px 40px 14px 0;
+  font-size: 28px;
+}
+
+.modal-contenido h3 {
+  margin: 18px 0 8px;
+  color: var(--azul);
+  font-size: 18px;
+}
+
+/* Las secciones que se crean dentro del modal no deben parecer
+   tarjetas independientes: se integran al contenido de la ventana. */
+.modal-contenido section {
+  background: transparent;
+  padding: 0;
+  margin: 0;
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.modal-contenido ul {
+  padding-left: 20px;
+}
+
+.modal-contenido li {
+  margin: 5px 0;
+}
+
+/* Botón para cerrar la ventana. */
+.modal-cerrar {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  width: 40px;
+  height: 40px;
+  margin: 0;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background: #eef2f6;
+  color: var(--azul);
+  font-size: 26px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.modal-cerrar:hover {
+  background: #dfe7ef;
+}
+
+.modal-detalle-contenido .imagen-detalle-servicio {
+  width: 100%;
+  height: 405px;
+  max-height: 55vh;
+  margin: 0;
+  border-radius: 0;
+  object-fit: cover;
+}
+
+.enlace-equipos {
+  display: inline-block;
+  margin-top: 12px;
+  font-weight: 700;
+}
+
+/* ------------------------------------------------------------
+   12. ACCESOS FLOTANTES
+   ------------------------------------------------------------ */
+.solicitud-flotante {
+  position: fixed;
+  right: 20px;
+  bottom: 92px;
+  z-index: 950;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 60px;
+  height: 60px;
+  margin: 0;
+  padding: 0;
+  border: 2px solid white;
+  border-radius: 999px;
+  background: var(--azul);
+  color: white;
+  cursor: pointer;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.24);
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.solicitud-flotante:hover {
+  background: #173d75;
+  transform: translateY(-2px);
+}
+
+.solicitud-flotante svg {
+  display: block;
+  width: 30px;
+  height: 30px;
+}
+
+.solicitud-flotante-contador {
+  position: absolute;
+  top: -4px;
+  right: -4px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 23px;
+  height: 23px;
+  padding: 0 5px;
+  border: 2px solid white;
+  border-radius: 999px;
+  background: var(--dorado);
+  color: var(--azul);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.contacto-flotante {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 900;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 60px;
+  height: 60px;
+  margin: 0;
+  padding: 0;
+  border: 2px solid white;
+  border-radius: 999px;
+  background: #25d366;
+  color: white;
+  text-decoration: none;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.24);
+  transition: background-color 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.contacto-flotante svg {
+  display: block;
+  width: 34px;
+  height: 34px;
+  fill: currentColor;
+}
+
+.contacto-flotante:hover {
+  background: #1ebe5d;
+  color: white;
+  transform: translateY(-2px);
+}
+
+@keyframes solicitud-panel-entrada {
+  from {
+    transform: translateX(100%);
+  }
+
+  to {
+    transform: translateX(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .modal-fondo.panel-solicitud-fondo:not([hidden]),
+  .modal-fondo:not([hidden]) .modal-contenido.panel-solicitud-lateral {
+    animation: none;
+  }
+
+  .modal-fondo.panel-solicitud-fondo.cerrando .panel-solicitud-lateral {
+    transition: none;
+  }
+}
+

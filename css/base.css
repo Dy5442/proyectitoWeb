@@ -1,0 +1,375 @@
+/* Estilos base, tipografia, encabezado, navegacion, portada y botones. */
+
+/* ------------------------------------------------------------
+   1. VARIABLES Y ESTILOS BASE
+   ------------------------------------------------------------ */
+:root {
+  --azul: #0a2153;
+  --azul-oscuro: #031221;
+  --dorado: #dc9600;
+  --terracota: #ca4024;
+  --texto: #2b2b2b;
+  --fondo: #f3f6f9;
+  --borde: #dde3ea;
+  --sombra: 0 10px 24px rgba(0, 0, 0, 0.18);
+  --radio: 14px;
+}
+
+/* Quita márgenes y rellenos predeterminados y unifica el modelo de caja. */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* Permite que los enlaces internos se desplacen suavemente. */
+html {
+  scroll-behavior: smooth;
+}
+
+html.desplazamiento-controlado {
+  scroll-behavior: auto;
+}
+
+/* Define la apariencia general del documento. */
+body {
+  font-family: "Segoe UI", Arial, sans-serif;
+  font-size: 17px;
+  font-weight: 400;
+  line-height: 1.6;
+  color: var(--texto);
+  background-color: var(--fondo);
+}
+
+/* Evita que las imágenes se salgan de su contenedor. */
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* Da un marco uniforme al video de presentación. */
+video {
+  display: block;
+  margin: 20px auto;
+  max-width: 100%;
+  border-radius: 12px;
+  border: 1px solid #ccc;
+}
+
+/* ------------------------------------------------------------
+   2. TIPOGRAFÍA
+   ------------------------------------------------------------ */
+h1,
+h2 {
+  line-height: 1.15;
+  color: var(--azul);
+}
+
+h1 {
+  font-size: 44px;
+  letter-spacing: -0.02em;
+  font-weight: 700;
+}
+
+h3 {
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--azul);
+  margin-bottom: 8px;
+}
+
+/* Título principal de las páginas interiores. */
+h1.subtitulo {
+  font-size: 36px;
+  padding-bottom: 8px;
+  margin-bottom: 16px;
+  border-bottom: 2.5px solid var(--dorado);
+}
+
+/* Título de las secciones internas. */
+h2.subtitulo {
+  font-size: 28px;
+  font-weight: 700;
+  padding-bottom: 8px;
+  margin-bottom: 16px;
+  border-bottom: 2.5px solid var(--dorado);
+}
+
+/* Títulos de bloques y tarjetas. */
+.titulo-seccion {
+  font-size: 20px;
+  margin-bottom: 10px;
+}
+
+/* Presenta etiquetas cortas como insignias. */
+.etiqueta {
+  display: inline-block;
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--azul);
+  background: #eaf0f5;
+  border: 1px solid #c9d4e0;
+  padding: 4px 10px;
+  border-radius: 20px;
+  margin-bottom: 15px;
+}
+
+/* Ajusta la etiqueta cuando se coloca sobre fondos oscuros. */
+.hero .etiqueta,
+.cta-banda .etiqueta {
+  color: #eef3f9;
+  background: rgba(255, 255, 255, 0.12);
+  border-color: rgba(255, 255, 255, 0.35);
+}
+
+/* Define el espaciado y color de los párrafos. */
+p {
+  margin-bottom: 12px;
+  text-align: left;
+  color: #333;
+  max-width: 100ch;
+}
+
+/* Centra los párrafos de las secciones introductorias. */
+.centro {
+  text-align: center;
+}
+
+.centro p {
+  text-align: center;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* Color y transición de los enlaces. */
+a {
+  color: var(--terracota);
+  transition: color 0.25s ease-out;
+}
+
+a:hover {
+  color: var(--azul);
+}
+
+/* ------------------------------------------------------------
+   3. ENCABEZADO Y MENÚ RESPONSIVE
+   ------------------------------------------------------------ */
+header {
+  background-color: var(--azul-oscuro);
+  color: white;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+}
+
+/* Centra el logo, el botón y la navegación. */
+.barra {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 12px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+}
+
+/* Alinea el logo dentro de su enlace. */
+.marca {
+  display: flex;
+  align-items: center;
+  color: #ffffff;
+  text-decoration: none;
+}
+
+.marca .icono {
+  height: 64px;
+  width: auto;
+  flex-shrink: 0;
+}
+
+/* Alinea la navegación de escritorio. */
+nav {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+nav .nav-links {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+/* Botón que abre el menú en pantallas pequeñas. */
+.menu-toggle {
+  display: none;
+  width: auto;
+  margin: 0;
+  padding: 8px 14px;
+  border: none;
+  border-radius: 8px;
+  background: var(--azul);
+  color: white;
+  font-size: 24px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+/* Da forma y transición a los enlaces de navegación. */
+nav a {
+  color: #d7e0ee;
+  text-decoration: none;
+  font-size: 15px;
+  font-weight: 500;
+  margin: 4px;
+  padding: 8px 12px;
+  border-radius: 6px;
+  display: inline-block;
+  transition: background-color 0.25s ease-out, color 0.25s ease-out;
+}
+
+nav a:hover {
+  background: #1a3765;
+  color: white;
+}
+
+/* Identifica la página actual. */
+nav a.activo {
+  background: #265094;
+  color: white;
+}
+
+/* ------------------------------------------------------------
+   4. PORTADA (HERO) Y BOTONES
+   ------------------------------------------------------------ */
+.hero {
+  background: linear-gradient(rgba(5, 29, 53, 0.82), rgba(5, 29, 53, 0.72)),
+    url("../media/trabajo_mediatension.jpg") center / cover no-repeat;
+  color: white;
+  text-align: center;
+  padding: 80px 20px;
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+  margin-bottom: 0;
+}
+
+.hero-contenido {
+  max-width: 950px;
+  margin: 0 auto;
+}
+
+/* Entrada escalonada de los elementos de la portada. */
+.hero-contenido > .etiqueta,
+.hero-contenido > h1,
+.hero-contenido > p,
+.hero-contenido > .hero-acciones {
+  animation: hero-entrada 0.65s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.hero-contenido > .etiqueta {
+  animation-delay: 0.04s;
+}
+
+.hero-contenido > h1 {
+  animation-delay: 0.12s;
+}
+
+.hero-contenido > p {
+  animation-delay: 0.2s;
+}
+
+.hero-contenido > .hero-acciones {
+  animation-delay: 0.28s;
+}
+
+.hero h1 {
+  color: white;
+  max-width: 900px;
+  margin: 0 auto 15px;
+  font-size: 46px;
+}
+
+.hero p {
+  color: #f3f6f9;
+  margin: 0 auto 15px;
+  max-width: 780px;
+  text-align: center;
+}
+
+.hero-acciones {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 24px;
+}
+
+.hero-acciones .btn {
+  margin: 0;
+}
+
+/* Da apariencia de botón a enlaces y acciones principales. */
+.btn {
+  display: inline-block;
+  margin: 8px 6px 0;
+  padding: 12px 22px;
+  border: 2px solid transparent;
+  border-radius: 8px;
+  background: var(--dorado);
+  color: var(--azul);
+  font-family: inherit;
+  font-size: 16px;
+  font-weight: 700;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.3s ease, color 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.btn:hover {
+  background: #f0a500;
+  color: var(--azul);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.15);
+}
+
+.btn:active {
+  transform: translateY(0);
+}
+
+.btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+/* Variante transparente para fondos oscuros. */
+.secundario {
+  background: transparent;
+  color: white;
+  border-color: white;
+}
+
+.secundario:hover {
+  background: rgba(255, 255, 255, 0.12);
+  color: white;
+}
+
+/* Variante clara con borde azul para fondos blancos. */
+.btn-secundario {
+  background: white;
+  color: var(--azul);
+  border-color: var(--azul);
+}
+
+.btn-secundario:hover {
+  background: #eaf0f5;
+  color: var(--azul);
+}
+
